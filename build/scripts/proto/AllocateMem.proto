@@ -133,6 +133,9 @@
 %2d-diaggrp-ben-alloc-pointer
 
 %2d-variable-ben-alloc
+  ! explicitly expose benthic burial efficiency (burfrac) as a diagnostic
+  burfrac_ben => D2DIAGNOS_BEN(:,ppburfrac); burfrac_ben=ZERO
+
 
 %2d-intvar-ben-alloc
 

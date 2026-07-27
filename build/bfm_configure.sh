@@ -248,6 +248,14 @@ for option in "${OPTIONS_USR[@]}"; do
     [ ${VERBOSE} ] && eval [ \"\${$option}\" ]  && eval echo "- replacing ${opt_name}="\"\${$option}\"
 done
 
+# Historical EBM_BFM usage documented and used generation-only invocation as the
+# complete preset setup command. Keep that command working by expanding it to the
+# standard generate/compile/deploy sequence for this integration only.
+if [[ "${PRESET}" == "EBM_BFM" && ${GEN} && ! ${CMP} && ! ${DEP} ]]; then
+    CMP=1
+    DEP=1
+fi
+
 if [ "$MODE" == "NEMO_CESM" ]; then
     PROC=0
     BFMDIR="${BFMDIR_DEFAULT}"
@@ -266,8 +274,8 @@ if [[ ! $NEMODIR && ( "$MODE" == "NEMO" || "$MODE" == "NEMO_3DVAR" ) ]]; then
     echo ${ERROR_MSG}
     exit
 fi
-if [[ "$MODE" != "STANDALONE" && "$MODE" != "POM1D" && "$MODE" != "OGS" && "$MODE" != "NEMO" && "$MODE" != "NEMO_3DVAR" && "$MODE" != "NEMO_CESM" ]]; then 
-    echo "ERROR: MODE value not valid ($MODE). Available values are: STANDALONE or OGS or POM1D or NEMO or NEMO_3DVAR."
+if [[ "$MODE" != "STANDALONE" && "$MODE" != "EBM_BFM" && "$MODE" != "POM1D" && "$MODE" != "OGS" && "$MODE" != "NEMO" && "$MODE" != "NEMO_3DVAR" && "$MODE" != "NEMO_CESM" ]]; then 
+    echo "ERROR: MODE value not valid ($MODE). Available values are: STANDALONE or EBM or OGS or POM1D or NEMO or NEMO_3DVAR."
     echo ${ERROR_MSG}
     exit
 fi
@@ -344,11 +352,13 @@ if [ ${GEN} ]; then
     fi
 
 
-    if [[ ${MODE} == "STANDALONE" || "$MODE" == "POM1D"  || "$MODE" == "OGS" ]]; then
+    if [[ ${MODE} == "STANDALONE" || "$MODE" == "EBM_BFM" || "$MODE" == "POM1D"  || "$MODE" == "OGS" ]]; then
         # list files
         find ${BFMDIR}/src/BFM/General -name "*.?90" -print > BFM.lst
         if [[ ${MODE} == "STANDALONE" ]]; then
             find ${BFMDIR}/src/standalone -name "*.?90" -print >> BFM.lst
+        elif [[ ${MODE} == "EBM_BFM" ]]; then
+            find ${BFMDIR}/src/ebm -name "*.?90" -print >> BFM.lst
         elif [[ ${MODE} == "POM1D" ]]; then
             find ${BFMDIR}/src/pom -name "*.?90"  -print >> BFM.lst
             find ${BFMDIR}/src/pom -name "*.[fF]" -print >> BFM.lst
@@ -506,7 +516,7 @@ if [[ ${CMP} && "$MODE" != "NEMO_CESM" ]]; then
     fi
     cd ${blddir}
 
-    if [[ ${MODE} == "STANDALONE" || "$MODE" == "POM1D"  || "$MODE" == "OGS" ]]; then
+    if [[ ${MODE} == "STANDALONE" || "$MODE" == "EBM_BFM" || "$MODE" == "POM1D"  || "$MODE" == "OGS" ]]; then
         if [ ${CLEAN} == 1 ]; then
             [ ${VERBOSE} ] && echo "Cleaning up ${PRESET}..."
             [ ${VERBOSE} ] && echo "Command: ${cmd_gmake} clean"
@@ -613,7 +623,7 @@ if [[ ${DEP} && "$MODE" != "NEMO_CESM" ]]; then
     fi
 
     #Copy executable and insert exe and valgrind commands
-    if [[ ${MODE} == "STANDALONE" || "$MODE" == "POM1D"  || "$MODE" == "OGS" ]]; then
+    if [[ ${MODE} == "STANDALONE" || "$MODE" == "EBM_BFM" || "$MODE" == "POM1D"  || "$MODE" == "OGS" ]]; then
         ln -sf ${BFMDIR}/bin/${BFMEXE} ${exedir}/${BFMEXE}
         if [ "${EXECMD}" ]; then 
             execmd="${EXECMD} ${VALGRIND} ./${BFMEXE}"

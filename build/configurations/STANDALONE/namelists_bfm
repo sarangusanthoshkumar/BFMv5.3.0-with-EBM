@@ -53,7 +53,9 @@
    out_dir      = '.'
    out_title    = 'BFM_STANDALONE'
    in_rst_fname = 'in_bfm_restart'
-   out_delta    = 300  !every 30 days
+!   out_delta    = -1  !every month
+!   out_delta    = 300  !every 30 days
+   out_delta    = 192  !every 1 day
    parallel_log = .FALSE.
 	filename_nml_conf = 'BFM_General.nml',
 /
@@ -107,17 +109,17 @@
 ! Switches : 
             CalcPelagicFlag = .TRUE.
             CalcBenthicFlag = .TRUE.
-       CalcConservationFlag = .TRUE.
-          CalcTransportFlag = .FALSE.
+       CalcConservationFlag = .FALSE.
+          CalcTransportFlag = .TRUE.
        CalcPhytoPlankton(1) = .TRUE.
        CalcPhytoPlankton(2) = .TRUE.
-       CalcPhytoPlankton(3) = .TRUE.
-       CalcPhytoPlankton(4) = .TRUE.
+       CalcPhytoPlankton(3) = .FALSE.
+       CalcPhytoPlankton(4) = .FALSE.
          CalcPelBacteria(1) = .TRUE.
     CalcMicroZooPlankton(1) = .TRUE.
-    CalcMicroZooPlankton(2) = .TRUE.
-     CalcMesoZooPlankton(1) = .TRUE.
-     CalcMesoZooPlankton(2) = .TRUE.
+    CalcMicroZooPlankton(2) = .FALSE.
+     CalcMesoZooPlankton(1) = .FALSE.
+     CalcMesoZooPlankton(2) = .FALSE.
            CalcPelChemistry = .TRUE.
 AssignPelBenFluxesInBFMFlag = .TRUE.
 AssignAirPelFluxesInBFMFlag = .TRUE.
@@ -190,7 +192,7 @@ AssignAirPelFluxesInBFMFlag = .TRUE.
    N6r0 = 1.0,
    O3c0 = 27060.00,
    O3h0 = 2660.0,
-   O5c0 = 1.0e-3,
+   !O5c0 = 1.0e-3,
    O4n0 = 200.0,
    P1c0 = 1.0, 
    P2c0 = 1.0, 
@@ -215,10 +217,13 @@ AssignAirPelFluxesInBFMFlag = .TRUE.
 !<variablename>0 = <realvalue>
 !-------------------------------------------------------------------------!
 &bfm_init_nml_ben
-   Q1c0  =  10.0,
+   Q1c0  =  1.0,
    Q11c0 =  0.0,
-   Q6c0  =  10000.0,
-   Q16c0 =  0.0,
+   Q6c0  =  1.0,
+!   Q16c0 =  0.0,
+   Q6n0  =  0.0,  
+   Q6p0  =  0.0,  
+   Q6s0  =  0.0,  
 	filename_nml_conf = 'BFM_General.nml',
 /
 
@@ -236,14 +241,14 @@ AssignAirPelFluxesInBFMFlag = .TRUE.
           'Chla',
           'O2o','N1p','N3n','N4n','N5s',
           'B1c', 'B1n', 'B1p',
-          'P1c','P2c','P3c','P4c',
-          'P1l','P2l','P3l','P4l',
-          'P1n','P2n','P3n','P4n',
-          'P1p','P2p','P3p','P4p',
-          'Z3c','Z4c','Z5c','Z6c',
-          'Z3n','Z4n','Z5n','Z6n',
-          'Z3p','Z4p','Z5p','Z6p',
-          'R1c','R1n','R1p',
+          'P1c','P2c',
+          'P1l','P2l',
+          'P1n','P2n',
+          'P1p','P2p',
+          'Z5c','Z6c',
+          'Z5n','Z6n',
+          'Z5p','Z6p',
+          'R1c','R2c','R1n','R1p',
           'R6c','R6n','R6p','R6s',
           'P1s',
           'jsurO3c','jsurO2o',
@@ -251,7 +256,9 @@ AssignAirPelFluxesInBFMFlag = .TRUE.
           'resPBAc','resZOOc','resPPYc',
           'ruPPYn','ruPPYp','ruPPYs','exPPYc',
           'remZOOn','remZOOp','remPBAn','remPBAp',
-          'Q6c','Q6n','Q6p','Q6s','Q1c','Q1n','Q1p',
+          'Q6c','Q6n','Q6p','Q6s','Q1c','Q1n','Q1p','Q16c', 'Q16n', 'Q16p','Q16s',
+          'ALK','eiPPY(iiP1)','eiPPY(iiP2)','eiPPY(iiP3)','eiPPY(iiP4)',
+          'sunPPY(iiP1)','sunPPY(iiP2)','sunPPY(iiP3)','sunPPY(iiP4)','burfrac'
 	filename_nml_conf = 'BFM_General.nml',
 /
 
@@ -285,10 +292,10 @@ AssignAirPelFluxesInBFMFlag = .TRUE.
 &CSYS_parameters
     AtmCO20         =  370.0E0
     MaxIterPHsolver = 50
-    CalcBioAlk      =  .FALSE.
+    CalcBioAlk      =  .TRUE.
     p_kdca          =  10.9
     p_nomega        =  1
-    AtmCO2_N        =  1         'CMIP6_Historical_GHG_1765_2014.dat'  .FALSE.  'CO2'     '1765-01-01 00:00'  'yearly'  .TRUE.
+    AtmCO2_N        =  0         'CMIP6_Historical_GHG_1765_2014.dat'  .FALSE.  'CO2'     '1765-01-01 00:00'  'yearly'  .TRUE.
     AtmSLP_N        =  0         'AtmSLP.nc'                           .TRUE.   'AtmSLP'  '1764-07-01 00:00'  'dummy'   .TRUE.
 	filename_nml_conf = 'Carbonate_Dynamics.nml',
 /
@@ -331,33 +338,33 @@ AssignAirPelFluxesInBFMFlag = .TRUE.
 ! p_pu_ea_R3  [-]              Excretion of semi-refractory DOC
 !-------------------------------------------------------------------------!
 &PelBacteria_parameters
-!                B1
-     p_version = 1
-         p_q10 = 2.95
-        p_chdo = 30.0
-          p_sd = 0.1
-         p_sd2 = 0.0
-       p_suhR1 = 0.3
-       p_sulR1 = 0.0
-        p_suR2 = 0.0
-        p_suR3 = 0.0
-        p_suR6 = 0.01
-         p_sum = 8.38
-       p_pu_ra = 0.6
-     p_pu_ra_o = 0.2
-         p_srs = 0.01
-      p_qncPBA = 0.0167
-      p_qpcPBA = 0.00185
-        p_qlnc = 0.0167
-        p_qlpc = 0.00185
-         p_qun = 0.0
-         p_qup = 0.0
-         p_chn = 5.00
-         p_chp = 1.00
-         p_rec = 1.0
-        p_ruen = 1.0
-        p_ruep = 1.0
-    p_pu_ea_R3 = 0.0
+!                           B1       
+    p_version            =  2        
+    p_q10                =  2.95     
+    p_chdo               =  30.0     
+    p_sd                 =  0.0      
+    p_sd2                =  0.0      
+    p_suhR1              =  0.5      
+    p_sulR1              =  0.0      
+    p_suR2               =  0.25     
+    p_suR3               =  0.0      
+    p_suR6               =  0.1      
+    p_sum                =  8.38     
+    p_pu_ra              =  0.6      
+    p_pu_ra_o            =  0.2      
+    p_srs                =  0.01     
+    p_qncPBA             =  0.0185    
+    p_qpcPBA             =  0.0007   
+    p_qlnc               =  0.0085   
+    p_qlpc               =  0.00095  
+    p_qun                =  0.05     
+    p_qup                =  0.005    
+    p_chn                =  0.05     
+    p_chp                =  1.00     
+    p_rec                =  1.0      
+    p_ruen               =  1.0      
+    p_ruep               =  1.0      
+    p_pu_ea_R3           =  0.0      
 	filename_nml_conf = 'Pelagic_Ecology.nml',
 /
 
@@ -444,51 +451,64 @@ AssignAirPelFluxesInBFMFlag = .TRUE.
 !  p_rPIm      [m/d]          Phytoplankton background sinking rate
 !-------------------------------------------------------------------------!
 &Phyto_parameters
-!               P1      P2      P3      P4
-        p_q10 = 2.0,    2.0,    2.0,    2.0
-       p_temp = 0.0,    0.0,    0.75,    0.0
-        p_sum = 2.0,    2.5,    3.0,    0.75
-        p_srs = 0.01,   0.05,   0.1,    0.1
-       p_sdmo = 0.05,   0.05,   0.05,   0.0
-       p_thdo = 0.1,    0.1,    0.1,    0.1
-        p_seo = 0.0,    0.0,    0.0,    0.0
-       p_sheo = 0.0,    0.0,    0.0,    100.0
-      p_pu_ea = 0.05,   0.2,    0.2,    0.05
-      p_pu_ra = 0.1,    0.2,    0.25,   0.1
-  p_switchDOC = 1,      1,      1,      1
-  p_netgrowth = .FALSE.,.FALSE.,.FALSE.,.FALSE.
-     p_limnut = 1,      1,      1,      1
-        p_qun = 0.025,  0.025,  0.25,  0.025
-        p_lN4 = 1.0,    1.0,    0.0,    1.0
-       p_qnlc = 4.193e-3,4.193e-3,4.193e-3,0.00687
-     p_qncPPY = 1.26e-2,1.26e-2,1.26e-2,1.26e-2
-        p_xqn = 2.0,    2.0,    2.0,    2.0
-        p_qup = 0.025,  0.025,  0.25,  0.025
-       p_qplc = 1.80e-4,1.80e-4,1.80e-4,4.29e-4
-     p_qpcPPY = 7.86e-4,7.86e-4,7.86e-4,7.86e-4
-        p_xqp = 2.0,    2.0,    2.0,    2.0
-   p_switchSi = 1,      0,      0,      0
-       p_chPs = 1.0,    0.0,    0.0,    0.0
-    p_Contois = 0.0,    0.0,    0.0,    0.0
-        p_qus = 0.0,    0.0,    0.0,    0.0
-       p_qslc = 0.0,    0.0,    0.0,    0.0
-     p_qscPPY = 0.01,   0.0,    0.0,    0.0
-       p_esNI = 0.1,    0.00,   0.00,   0.00
-       p_res  = 5.0,    0.0,    0.0,    0.0
-     p_caco3r = 0.0,    0.3,    0.0,    0.0
-  p_switchChl = 1,      1,      1,      1
-      p_sdchl = 0.2,    0.2,    0.2,    0.2
-  p_alpha_chl = 1.38e-5, 0.46e-5, 1.52e-5, 0.68e-5
-     p_qlcPPY = 0.025,  0.015,  0.02,   0.02
-    p_epsChla = 0.03,   0.03,   0.03,   0.03
-    p_EpEk_or = 0.0,    0.0,    0.0,    0.0
- p_tochl_relt = 0.0,    0.0,    0.0,    0.0
-    p_iswLtyp = 5,      5,      5,      5
-    p_addepth = 50.0,   50.0,   50.0,   50.0
-  p_chELiPPY  = 100.0,  100.0,  100.0,  100.0
-  p_clELiPPY  = 8.0,    10.0,   6.0,    12.0
-  p_ruELiPPY  = 0.2,    0.25,   0.3,    0.15
-       p_rPIm = 0.0,    0.0,    0.0,    0.0
+!                     P1         P2         P3         P4         
+    p_q10          =  2.0        2.0        2.0        2.0        
+    p_temp         =  0.0        0.0        0.75       0.0        
+   !p_sum          =  2.5        3.0        3.5        1.5        
+   !p_sum          =  1.5        3.0        3.5        1.5        
+    p_sum          =  2.5        2.5        0.0        0.0        
+   !p_sum          =  6.5        3.5        4.0        2.0        
+    p_srs          =  0.1        0.05       0.1        0.1        
+    p_sdmo         =  0.0        0.0        0.0        0.0        
+    p_thdo         =  0.0        0.0        0.0        0.0        
+    p_seo          =  0.0        0.0        0.0        0.0        
+    p_sheo         =  0.0        0.0        0.0        100.0      
+    p_pu_ea        =  0.05       0.1        0.1        0.15       
+    p_pu_ra        =  0.1        0.1        0.2        0.1        
+    p_switchDOC    =  2          2          2          2          
+    p_netgrowth    =  .TRUE.     .TRUE.     .TRUE.     .TRUE.     
+    p_limnut       =  1          1          1          1          
+    p_qun          =  0.025      0.025      0.25       0.025      
+    p_lN4          =  1.0        0.5        0.1        1.0        
+   !p_qnlc         =  0.00687    0.00687    0.00687    0.00687    
+    p_qnlc         =  0.00419    0.00419    0.00419    0.00419    
+    p_qncPPY       =  1.26e-2    1.26e-2    1.26e-2    1.26e-2    
+    p_xqn          =  2.0        2.0        2.0        2.0        
+   !p_qup          =  0.0025     0.0025     0.0025     0.0025     
+    p_qup          =  0.0075     0.0025     0.0025     0.0025     
+   !p_qplc         =  0.0004288  0.0004288  0.0004288  0.0004288  
+   !p_qplc         =  0.00018    0.00018    0.00018    0.00018  
+    p_qplc         =  0.00018    0.0004288  0.0004288  0.0004288  
+   !p_qplc         =  0.0003     0.0004288  0.0004288  0.0004288  
+    p_qpcPPY       =  7.86e-4    7.86e-4    7.86e-4    7.86e-4    
+    p_xqp          =  2.0        2.0        2.0        2.0        
+    p_switchSi     =  2          0          0          0          
+    p_chPs         =  0.3        0.0        0.0        0.0        
+    p_Contois      =  0.0        0.0        0.0        0.0        
+    p_qus          =  0.0025     0.0        0.0        0.0        
+   !p_qslc         =  0.007      0.0        0.0        0.0        
+   !p_qscPPY       =  0.01       0.0        0.0        0.0        
+    p_qslc         =  0.014      0.0        0.0        0.0        
+    p_qscPPY       =  0.02       0.0        0.0        0.0        
+    p_esNI         =  0.7        0.75       0.75       0.75       
+    p_res          =  5.0        0.0        0.0        2.5        
+    p_caco3r       =  0.0        0.3        0.0        0.0        
+    p_switchChl    =  2          2          2          2          
+    p_sdchl        =  0.2        0.2        0.2        0.2        
+    p_alpha_chl    =  1.38e-5    0.46e-5    1.52e-5    0.68e-5    
+   !p_qlcPPY       =  0.02       0.02       0.02       0.02       
+    p_qlcPPY       =  0.03       0.02       0.02       0.02       
+   !p_epsChla      =  0.03       0.03       0.03       0.03       
+   !p_epsChla      =  0.02       0.03       0.03       0.03       
+    p_epsChla      =  0.02       0.045      0.045      0.045      
+    p_EpEk_or      =  0.0        0.0        0.0        0.0        
+    p_tochl_relt   =  0.0        0.0        0.0        0.0        
+    p_iswLtyp      =  5          5          5          5          
+    p_addepth      =  50.0       50.0       50.0       50.0       
+    p_chELiPPY     =  100.0      100.0      100.0      100.0      
+    p_clELiPPY     =  8.0        10.0       6.0        12.0       
+    p_ruELiPPY     =  0.2        0.25       0.3        0.15       
+    p_rPIm         =  0.0        0.0        0.0        0.0        
 	filename_nml_conf = 'Pelagic_Ecology.nml',
 /
 
@@ -524,33 +544,33 @@ AssignAirPelFluxesInBFMFlag = .TRUE.
 !                              to Zooplankton group z
 !-------------------------------------------------------------------------!
 &MicroZoo_parameters
-!              Z5      Z6
-       p_q10 =  2.0,    2.0
-       p_srs =  0.02,   0.02
-       p_sum =  2.0,    4.0
-       p_sdo =  0.25,   0.25
-        p_sd =  0.05,   0.05
-        p_pu =  0.6,    0.5
-     p_pu_ea =  0.4,    0.3
-      p_chro =  0.5,    0.5
-      p_chuc =  20.0,   20.0
-   p_minfood =  20.0,   20.0
-   p_pecaco3 =  0.5,    0.5
-    p_qpcMIZ =  1.85d-3,1.85d-3
-    p_qncMIZ =  1.67d-2,1.67d-2
-! Food matrix parameters: take care of the notation
-!               Z5      Z6
-     p_paPBA =  0.1,    0.9
-!               P1      P2      P3      P4
-!       Z5
-p_paPPY(1,:) =  0.2,    1.0,    0.1,    0.0
-!       Z6
-p_paPPY(2,:) =  0.0,    0.1,    1.0,    0.0
-!               Z5      Z6
-!       Z5
-p_paMIZ(1,:) =  1.0,    0.8
-!       Z6
-p_paMIZ(2,:) =  0.0,    0.2
+!                        Z5       Z6       
+    p_q10             =  2.0      2.0      
+    p_srs             =  0.02     0.02     
+    p_sum             =  2.0      0.0      
+    p_sdo             =  0.05     0.05     
+    p_sd              =  0.0      0.0      
+    p_pu              =  0.5      0.3      
+    p_pu_ea           =  0.5      0.5      
+    p_chro            =  8        8        
+    p_chuc            =  30.0     100.0    
+    p_minfood         =  50.0     50.0     
+    p_pecaco3         =  0.5      0.5      
+    p_qpcMIZ          =  1.85d-3  1.85d-3  
+    p_qncMIZ          =  1.67d-2  1.67d-2  
+    p_paPBA           =  0.1      1.0      
+!                        P1       P2       P3   P4   
+!   Z5                
+!    p_paPPY(1,:)      =  0.7      1.0      0.1  0.1
+    p_paPPY(1,:)      =  0.7      1.0       
+!   Z6                
+!    p_paPPY(2,:)      =  0.0      0.2      1.0  0.0  
+!                        Z5       Z6       
+!   Z5                
+!    p_paMIZ(1,:)      =  1.0      1.0 
+    p_paMIZ(1,:)      =  1.0          
+!   Z6                
+!    p_paMIZ(2,:)      =  0.0      0.2      
 	filename_nml_conf = 'Pelagic_Ecology.nml',
 /
 
@@ -580,36 +600,35 @@ p_paMIZ(2,:) =  0.0,    0.2
 !                              to Zooplankton group z
 !-------------------------------------------------------------------------!
 &MesoZoo_parameters
-!               Z3      Z4
-       p_q10 =  2.0,    2.0
-       p_srs =  0.01,   0.02
-       p_sum =  2.0,    2.0
-       p_vum =  0.025,  0.025
-       p_puI =  0.6,    0.6
-       p_peI =  0.3,    0.35
-       p_sdo =  0.01,   0.01
-        p_sd =  0.02,   0.02
-       p_sds =  2.0,    2.0
-   p_pecaco3 =  0.75,   0.75
-    p_qpcMEZ =  1.67d-3,1.67d-3
-    p_qncMEZ =  0.015,  0.015
-     p_clO2o =  30.0,   30.0
-! Food matrix parameters: take care of the notation
-!               P1      P2      P3      P4
-!       Z3
-p_paPPY(1,:) =  0.0,    0.0,    0.0,    0.0
-!       Z4
-p_paPPY(2,:) =  1.0,    0.0,    0.0,    0.7
-!               Z5      Z6
-!       Z3
-p_paMIZ(1,:) =  0.0,    0.0
-!       Z4
-p_paMIZ(2,:)=   1.0,    0.0,
-!               Z3      Z4
-!       Z3
-p_paMEZ(1,:)=   1.0,    1.0
-!       Z4
-p_paMEZ(2,:)=   0.0,    1.0
+!                       Z3       Z4       
+    p_q10            =  2.0      2.0      
+    p_srs            =  0.01     0.02     
+    p_sum            =  0.0      0.0      
+    p_vum            =  0.008    0.02     
+    p_puI            =  0.6      0.6      
+    p_peI            =  0.3      0.35     
+    p_sdo            =  0.01     0.01     
+    p_sd             =  0.02     0.02     
+    p_sds            =  2.0      2.0      
+    p_pecaco3        =  0.75     0.75     
+    p_qpcMEZ         =  1.67d-3  1.67d-3  
+    p_qncMEZ         =  0.015    0.015    
+    p_clO2o          =  30.0     30.0     
+!                       P1       P2       P3   P4   
+!   Z3               
+!    p_paPPY(1,:)     =  0.0      0.0      0.0  1.0  
+!   Z4               
+!    p_paPPY(2,:)     =  1.0      0.75     0.0  1.0  
+!                       Z5       Z6       
+!   Z3               
+!    p_paMIZ(1,:)     =  0.0      0.0      
+!   Z4               
+!    p_paMIZ(2,:)     =  1.0      0.0      
+!                       Z3       Z4       
+!   Z3               
+!    p_paMEZ(1,:)     =  1.0      1.0      
+!   Z4               
+!    p_paMEZ(2,:)     =  0.0      1.0      
 	filename_nml_conf = 'Pelagic_Ecology.nml',
 /
 
@@ -641,10 +660,10 @@ p_paMEZ(2,:)=   0.0,    1.0
 !-------------------------------------------------------------------------!
 &PAR_parameters
   LightPeriodFlag    =  1
-  LightLocationFlag  =  3
+  LightLocationFlag  =  2
   ChlAttenFlag       =  1
   p_PAR        =  0.40
-  p_eps0       =  0.0435
+  p_eps0       =  0.06
   p_epsIR      =  2.857
   p_epsESS     =  0.04d-3
   p_epsR6      =  0.1d-3
@@ -688,7 +707,7 @@ p_paMEZ(2,:)=   0.0,    1.0
     p_clN6r = 1.0
      p_rPAo = 1.0
    p_aeR6N5 = 60.0
-    p_sR6N5 = 0.001
+    p_sR6N5 = 0.01
 	filename_nml_conf = 'Pelagic_Environment.nml',
 /
 
@@ -709,7 +728,7 @@ p_paMEZ(2,:)=   0.0,    1.0
 !-------------------------------------------------------------------------!
 &PelGlobal_parameters
   p_rR6m         = 5.0
-  p_rO5m         = 30.0
+  !p_rO5m         = 30.0
   KSINK_rPPY     = 150.0
 	filename_nml_conf = 'Pelagic_Environment.nml',
 /
@@ -729,8 +748,8 @@ p_paMEZ(2,:)=   0.0,    1.0
   p_burvel_R6  = 1.5,
   p_burvel_O5  = 30.0,
   p_burvel_R2  = 0.0,
-  p_burvel_PI  = 0.01,
-  R6DeepBurial = .FALSE.,
+  p_burvel_PI  = 0.00,
+  R6DeepBurial = .TRUE.,
 	filename_nml_conf = 'Benthic_Environment.nml',
 /
 
@@ -772,12 +791,12 @@ p_paMEZ(2,:)=   0.0,    1.0
 !-------------------------------------------------------------------------
 &standalone_nml
    nboxes      = 1,
-   indepth     = 10.0,
+   indepth     = 5.0,
    latitude    = 45.0,
    longitude   = 13.5,
-   maxdelt     = 8640.0,
+   maxdelt     = 450.0,
    mindelt     = 1.0,
-   method      = 2,
+   method      = 1,
 	filename_nml_conf = 'Standalone.nml',
 /
 
@@ -799,8 +818,10 @@ p_paMEZ(2,:)=   0.0,    1.0
   timefmt=      2,
   MaxN=         144,
   simdays=      5760,
-  start=        "2000-01-01 00:00:00",
-  stop=         "2010-01-01 00:00:00",
+ ! start=        "2000-01-01 00:00:00",
+ ! stop=         "2010-01-01 00:00:00",
+  start=        "2010-01-01 00:00:00",
+  stop=         "2023-12-31 00:00:00",
 	filename_nml_conf = 'Standalone.nml',
 /
 

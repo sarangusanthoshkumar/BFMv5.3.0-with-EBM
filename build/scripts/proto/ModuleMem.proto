@@ -356,6 +356,8 @@
         !-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=       
 
         real(RLEN),public %2d-variable-ben
+        ! Explicit pointer for benthic burial efficiency diagnostic
+        real(RLEN),public,dimension(:),pointer  :: burfrac_ben
         integer,public    %2d-intvar-ben
 
         !-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
